@@ -1,0 +1,31 @@
+<header class="topbar">
+  <span class="logo">🎭</span>
+  <div>
+    <h1>StarLight Theatre</h1>
+    <small>Book your seat in three easy steps</small>
+  </div>
+</header>
+
+<ol class="steps">
+  <li [class.active]="step() === 'shows'" [class.done]="step() !== 'shows'">1 · Choose show</li>
+  <li [class.active]="step() === 'seats'" [class.done]="step() === 'done'">2 · Pick seats</li>
+  <li [class.active]="step() === 'done'">3 · Enjoy the movie</li>
+</ol>
+
+<main>
+  @switch (step()) {
+    @case ('shows') {
+      <app-show-list (selected)="chooseShow($event)" />
+    }
+    @case ('seats') {
+      @if (show(); as s) {
+        <app-seat-picker [show]="s" (booked)="onBooked($event)" (back)="reset()" />
+      }
+    }
+    @case ('done') {
+      @if (ticket(); as t) {
+        <app-confirmation [ticket]="t" (again)="reset()" />
+      }
+    }
+  }
+</main>
